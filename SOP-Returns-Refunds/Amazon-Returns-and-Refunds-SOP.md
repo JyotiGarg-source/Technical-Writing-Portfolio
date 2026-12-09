@@ -161,3 +161,130 @@ The following decision points provide a structured basis for documenting the ret
 
 **Decision rule:** Do not infer an outcome when required information is missing. Mark the case as requiring additional information or review.
 
+
+---
+
+## 6. Returns and Refunds Decision Tree
+
+### 6.1 Objective
+
+This decision tree defines a consistent approach for evaluating return-related scenarios.
+
+It is designed to help human reviewers follow the same decision logic and to demonstrate how process rules can be translated into structured instructions for AI-assisted evaluation.
+
+### 6.2 Decision Flow
+
+```mermaid
+flowchart TD
+    A([Return Request Received]) --> B[Identify Order and Product]
+    B --> C{Order Details Available?}
+
+    C -->|No| D[Request Missing Information]
+    D --> E([Pending Customer Response])
+
+    C -->|Yes| F[Check Product and Order Eligibility]
+    F --> G{Return Option Available?}
+
+    G -->|No| H[Explain Available Policy Outcome]
+    H --> I([Close or Route for Review])
+
+    G -->|Unclear| J[Route for Policy Review]
+    J --> K([Pending Review])
+
+    G -->|Yes| L{Identify Fulfilment Model}
+
+    L -->|FBA| M[Follow Applicable FBA Workflow]
+    L -->|Seller Fulfilled| N[Follow Seller-Fulfilled Workflow]
+
+    M --> O{Physical Return Required?}
+    N --> P{Return Authorized?}
+
+    P -->|No| Q[Follow Applicable Seller Return Process]
+    P -->|Yes| R[Arrange Return as Applicable]
+
+    O -->|No| S[Follow Applicable Resolution Process]
+    O -->|Yes| R
+
+    R --> T{Item Received?}
+    T -->|No| U[Track Return or Investigate Delay]
+    U --> V([Pending Resolution])
+
+    T -->|Yes| W[Review Return and Product Details]
+    W --> X{Discrepancy Found?}
+
+    X -->|Yes| Y[Document and Escalate]
+    Y --> Z([Pending Investigation])
+
+    X -->|No| AA[Follow Applicable Refund or Resolution Process]
+    S --> AB[Verify Resolution Status]
+    AA --> AB
+    AB --> AC([Update Customer and Close Case])
+```
+
+**Diagram note:** This is a proposed process model for the portfolio case study. It is not an official Amazon internal workflow. Actual steps depend on the applicable order, product and fulfilment policy.
+
+### 6.3 Decision Rules
+
+| Rule ID | Condition | Expected Action |
+|---|---|---|
+| DR-01 | Order details are unavailable. | Request the required order information. |
+| DR-02 | Product eligibility cannot be established. | Do not assume eligibility; route for policy review. |
+| DR-03 | No return option is available. | Communicate the applicable policy outcome and available alternatives. |
+| DR-04 | Fulfilment model is FBA. | Follow the applicable FBA return process. |
+| DR-05 | Fulfilment model is seller-fulfilled. | Follow the applicable seller return process. |
+| DR-06 | A physical return is required. | Follow the applicable return collection or shipping instructions. |
+| DR-07 | Expected returned item has not been received. | Check tracking and investigate the outstanding return. |
+| DR-08 | Returned product details do not match the case. | Record the discrepancy and request further review. |
+| DR-09 | Refund or resolution status is unclear. | Verify the transaction or case status before communicating completion. |
+| DR-10 | Required information is missing or conflicting. | Mark the case for review rather than inventing an outcome. |
+
+### 6.4 Scenario-Based Decision Examples
+
+**Scenario 1: Customer cannot find the order details**
+
+- Input: Customer requests a return but does not provide sufficient order information.
+- Decision: Order cannot be identified.
+- Expected action: Request additional information.
+- Outcome: Case remains pending.
+
+**Scenario 2: Customer sees no return option**
+
+- Input: Customer reports that the product page or order page does not provide a return option.
+- Decision: Eligibility cannot be assumed.
+- Expected action: Review the product-specific policy and available support options.
+- Outcome: Explain the applicable result or route for review.
+
+**Scenario 3: Seller-fulfilled return request**
+
+- Input: Customer submits a return request for a seller-fulfilled order.
+- Decision: Seller-fulfilled workflow applies.
+- Expected action: Follow the applicable seller return authorization and response process.
+- Outcome: Customer receives the relevant instructions or policy-based decision.
+
+**Scenario 4: Returned item does not match the case**
+
+- Input: Return record identifies one product, but the received item appears different.
+- Decision: Product discrepancy identified.
+- Expected action: Preserve the evidence and route the case for investigation.
+- Outcome: Refund decision remains pending until the discrepancy is resolved under the applicable policy.
+
+**Scenario 5: Refund status is unclear**
+
+- Input: Customer reports that the refund has not appeared in the payment account.
+- Decision: Refund completion cannot be confirmed from the customer's report alone.
+- Expected action: Verify the refund transaction and payment status.
+- Outcome: Communicate the verified status and next steps.
+
+### 6.5 Decision-Making Controls
+
+The following controls should be applied consistently:
+
+1. Never assume a product is eligible solely because the customer requests a return.
+2. Never apply one fulfilment workflow to all orders.
+3. Do not treat missing information as proof of customer misuse.
+4. Do not mark a refund complete without verifying the applicable status.
+5. Record the evidence supporting each decision.
+6. Route unclear or conflicting cases for human review.
+7. Use the applicable published policy rather than relying on an assumed universal return window.
+
+
