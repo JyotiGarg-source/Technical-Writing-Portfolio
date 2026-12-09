@@ -569,3 +569,204 @@ The proposed quality review process is:
 
 ### End of Part 2 – AI Annotation and Quality Guide
 
+
+---
+
+# Part 3: Stakeholder Review and Documentation Governance
+
+## 17. Stakeholder Collaboration
+
+A process document must be validated by the people who understand and own the relevant business activities.
+
+For this independent case study, the following stakeholder roles are proposed.
+
+| Stakeholder | Area of Expertise | Expected Contribution |
+|---|---|---|
+| Product Manager | Customer experience and product requirements | Validate customer journeys and expected outcomes. |
+| Operations SME | Returns and refunds operations | Validate process steps, exceptions and operational feasibility. |
+| Software Development Engineer (SDE) | System behaviour and technical implementation | Validate system dependencies, status transitions and technical terminology. |
+| Data Scientist / AI Specialist | AI evaluation and data requirements | Review annotation definitions and classification requirements. |
+| Quality Analyst | Documentation and annotation quality | Validate consistency, completeness and test scenarios. |
+| Technical Writer | Documentation structure and clarity | Maintain the SOP, incorporate feedback and control revisions. |
+
+*These are proposed stakeholder responsibilities for the case study, not a description of Amazon's internal team structure.*
+
+## 18. SME Clarification Questions
+
+Before finalizing an operational SOP, a Technical Writer should identify gaps and obtain clarification from the appropriate subject matter experts.
+
+The following questions demonstrate the proposed discovery approach.
+
+### 18.1 Process Questions
+
+1. What are the main stages of the returns and refunds process?
+2. Which steps differ between FBA and seller-fulfilled orders?
+3. What information must be available before a return request can be evaluated?
+4. Which decisions are automated, and which require human intervention?
+5. What are the possible outcomes when a return request cannot be processed?
+
+### 18.2 Exception Handling Questions
+
+1. How should cases with missing or conflicting order information be handled?
+2. What happens when a returned product does not match the original order?
+3. Which exceptions require escalation?
+4. Who is responsible for resolving an unresolved return or refund case?
+5. What evidence must be recorded before a case can be closed?
+
+### 18.3 AI Annotation Questions
+
+1. What is the intended purpose of each annotation label?
+2. Can one customer message contain multiple intents?
+3. How should annotators classify messages with incomplete information?
+4. When should a case be marked for human review?
+5. What agreement or quality threshold is required between annotators?
+6. How are disagreements between annotators resolved?
+7. How are changes to the annotation taxonomy communicated?
+
+**Documentation principle:** Questions should be specific, neutral and linked to an identifiable process or decision. A Technical Writer should not independently invent answers to unresolved business rules.
+
+## 19. Documentation Review and Validation
+
+The SOP should pass through a structured review before approval.
+
+| Review Stage | Reviewer | Validation Focus |
+|---|---|---|
+| Process Review | Operations SME | Accuracy of process steps and exceptions. |
+| Product Review | Product Manager | Customer journey and expected outcomes. |
+| Technical Review | SDE | Technical terminology and system behaviour. |
+| Annotation Review | AI Specialist / Data Scientist | Label definitions and annotation logic. |
+| Quality Review | Quality Analyst | Completeness, consistency and usability. |
+| Documentation Review | Technical Writer | Grammar, structure, clarity and navigation. |
+| Final Approval | Designated Process Owner | Approval for operational publication. |
+
+### 19.1 Review Feedback Log
+
+The following is an illustrative feedback log demonstrating how documentation feedback can be tracked.
+
+| Review ID | Feedback | Proposed Resolution | Status |
+|---|---|---|---|
+| REV-001 | FBA and seller-fulfilled workflows need clearer separation. | Maintain separate workflow sections and ownership descriptions. | Addressed in sample |
+| REV-002 | Refund initiation and refund completion must not be treated as identical. | Clarify transaction status and customer communication requirements. | Addressed in sample |
+| REV-003 | Missing fulfilment information must not be guessed. | Introduce UNKNOWN as an annotation value. | Addressed in sample |
+| REV-004 | Ambiguous customer messages need consistent handling. | Add NEEDS_REVIEW classification and examples. | Addressed in sample |
+| REV-005 | Proposed internal steps must be distinguishable from published policies. | Add source and disclaimer statements throughout the document. | Addressed in sample |
+
+*This is a simulated review log created to demonstrate the documentation review approach. It does not represent actual feedback received from Amazon employees.*
+
+## 20. Documentation Acceptance Criteria
+
+The document is considered ready for stakeholder review when the following conditions are met.
+
+### SOP Acceptance Criteria
+
+- [ ] Purpose and scope are clearly defined.
+- [ ] Publicly documented policies are distinguished from proposed workflows.
+- [ ] FBA and seller-fulfilled processes are documented separately.
+- [ ] Process steps are presented in a logical sequence.
+- [ ] Decision points and outcomes are clearly defined.
+- [ ] Exception scenarios have appropriate handling instructions.
+- [ ] Responsibilities are identified.
+- [ ] Relevant source references are provided.
+- [ ] Document terminology is consistent.
+- [ ] No unsupported policy commitments are included.
+
+### AI Annotation Acceptance Criteria
+
+- [ ] Every annotation label has a clear definition.
+- [ ] Each label includes an understandable example.
+- [ ] Annotation fields have defined values.
+- [ ] Instructions address missing and conflicting information.
+- [ ] Ambiguous cases have a defined review path.
+- [ ] Examples demonstrate consistent classification.
+- [ ] Reviewer quality checks are available.
+- [ ] Annotation errors can be identified and categorized.
+
+## 21. Change Management
+
+Changes to an SOP or annotation guide must be reviewed and documented to maintain accuracy and consistency.
+
+### 21.1 Change Management Process
+
+1. Identify the required change.
+2. Record the reason for the change.
+3. Identify affected sections and related documents.
+4. Obtain input from relevant stakeholders.
+5. Update the documentation.
+6. Validate the revised instructions and examples.
+7. Submit the updated version for review and approval.
+8. Publish the approved version through the designated documentation repository.
+9. Communicate the change to relevant users.
+10. Retain the previous version according to the applicable document retention process.
+
+### 21.2 Illustrative Change Request
+
+| Field | Description |
+|---|---|
+| Change ID | CR-001 |
+| Change Type | Annotation taxonomy update |
+| Change Request | Clarify classification of messages containing both damage and replacement requests. |
+| Reason | Prevent inconsistent primary-intent classification. |
+| Affected Sections | Sections 9, 10 and 11 |
+| Proposed Update | Clarify that the primary intent should reflect the main actionable request, while the damage reason is captured separately. |
+| Validation | Review sample messages and confirm consistent annotation outcomes. |
+| Approval | Pending designated stakeholder review. |
+
+### 21.3 Version History
+
+| Version | Date | Change Description | Status |
+|---|---|---|---|
+| 1.0 | December 2026 | Initial portfolio case study covering process documentation, decision logic and annotation guidance. | Draft – For Review |
+
+## 22. Final Documentation Quality Checklist
+
+Before sharing this portfolio document, verify the following:
+
+- [ ] The document has a clear title and purpose.
+- [ ] All sections follow a logical structure.
+- [ ] Headings and terminology are consistent.
+- [ ] Tables are readable and meaningful.
+- [ ] Workflow decisions are unambiguous.
+- [ ] Examples align with the defined annotation taxonomy.
+- [ ] Public references are relevant and accessible.
+- [ ] Proposed processes are not presented as official company procedures.
+- [ ] Spelling, grammar and formatting have been reviewed.
+- [ ] Document version and status are visible.
+
+## 23. Portfolio Project Summary
+
+This independent case study demonstrates an approach to developing structured operational and AI-supporting documentation using a real-world e-commerce application as a public reference.
+
+### Deliverables
+
+| Deliverable | Skills Demonstrated |
+|---|---|
+| Returns and Refunds SOP | Technical writing and procedural documentation |
+| Fulfilment Workflow Comparison | Process analysis and stakeholder awareness |
+| Decision Tree | Conditional logic and workflow documentation |
+| Annotation Taxonomy | Structured classification and terminology management |
+| Annotation Instructions | Clear, consistent instruction writing |
+| Scenario-Based Examples | Practical application of decision rules |
+| Quality Checklist | Documentation and annotation quality assurance |
+| Review and Change Management | Stakeholder collaboration and document governance |
+
+### Skills Demonstrated
+
+- Standard Operating Procedure development.
+- Process analysis and workflow documentation.
+- Decision-tree design.
+- AI annotation instruction development.
+- LLM evaluation support concepts.
+- Exception handling.
+- Quality assurance.
+- Stakeholder review and collaboration.
+- Documentation lifecycle management.
+
+---
+
+**End of Portfolio Case Study**
+
+**Document:** Amazon.in – Returns and Refunds SOP  
+**Author:** Jyoti Garg  
+**Status:** Independent Portfolio Sample – Draft for Review
+
+
