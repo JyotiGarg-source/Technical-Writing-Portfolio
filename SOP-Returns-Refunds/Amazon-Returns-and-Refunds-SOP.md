@@ -288,3 +288,284 @@ The following controls should be applied consistently:
 7. Use the applicable published policy rather than relying on an assumed universal return window.
 
 
+---
+
+# Part 2: AI Annotation and Quality Guide
+
+## 7. Purpose of the Annotation Guide
+
+This guide defines a proposed annotation framework for classifying return-related customer scenarios.
+
+The objective is to convert unstructured customer requests into consistent, structured information that can support:
+
+- Human review and case classification.
+- AI-assisted customer request understanding.
+- Consistent identification of return-related intents.
+- Identification of missing or conflicting information.
+- Quality evaluation of AI-generated classifications.
+
+**Important:** The labels and annotation rules below are independently designed for this portfolio exercise. They are not Amazon's official annotation taxonomy or internal LLM training instructions.
+
+## 8. Annotation Scope
+
+The annotation task focuses on customer messages and return-related scenarios.
+
+Annotators must identify:
+
+1. The customer's primary intent.
+2. The reason for the return or refund request.
+3. The fulfilment information, if available.
+4. The current process stage.
+5. Whether sufficient information is available.
+6. Whether human review is required.
+
+### 8.1 Annotation Unit
+
+The annotation unit is one customer message or a clearly identifiable customer request within a conversation.
+
+Annotators must use the available conversation context when it is relevant. They must not infer information that the customer has not provided.
+
+## 9. Proposed Annotation Taxonomy
+
+### 9.1 Primary Intent Labels
+
+| Label | Definition | Example |
+|---|---|---|
+| RETURN_REQUEST | Customer wants to return a purchased product. | "I want to return the shoes." |
+| REFUND_STATUS | Customer wants an update about a refund. | "Where is my refund?" |
+| REFUND_NOT_RECEIVED | Customer says an expected refund has not appeared. | "My refund hasn't reached my account." |
+| REPLACEMENT_REQUEST | Customer requests a replacement product. | "I received a damaged phone. Can I get another one?" |
+| RETURN_PICKUP | Customer asks about return collection. | "When will the pickup happen?" |
+| WRONG_ITEM | Customer reports receiving a different product. | "I ordered a blue shirt but received a black one." |
+| DAMAGED_ITEM | Customer reports product damage. | "The product arrived broken." |
+| DEFECTIVE_ITEM | Customer reports a product malfunction or defect. | "The headphones are not working." |
+| RETURN_POLICY_QUERY | Customer asks about return eligibility or policy. | "Can I return this item?" |
+| OTHER | Request does not fit the defined categories. | General order query unrelated to returns. |
+| NEEDS_REVIEW | Available information is insufficient or conflicting. | Customer message cannot be reliably classified. |
+
+### 9.2 Additional Classification Fields
+
+| Field | Allowed Values / Format | Purpose |
+|---|---|---|
+| primary_intent | One approved intent label | Identifies the main customer request. |
+| return_reason | DAMAGED / DEFECTIVE / WRONG_ITEM / CHANGE_OF_MIND / OTHER / UNKNOWN | Captures the stated return reason. |
+| fulfilment_type | FBA / SELLER_FULFILLED / UNKNOWN | Identifies the fulfilment model when known. |
+| process_stage | REQUEST / ELIGIBILITY / COLLECTION / INSPECTION / REFUND / CLOSED / UNKNOWN | Identifies the current process stage. |
+| information_status | COMPLETE / INCOMPLETE / CONFLICTING | Identifies information quality. |
+| human_review | YES / NO | Indicates whether further human review is needed. |
+
+**Rule:** UNKNOWN must be used when the information is not available. Annotators must not guess the fulfilment model, return eligibility, or refund outcome.
+
+## 10. Annotation Instructions
+
+Annotators must follow the steps below for every customer message.
+
+### Step 1: Read the Complete Message
+
+- Read the entire message before assigning labels.
+- Review relevant preceding conversation context when available.
+- Identify what the customer is actually requesting.
+- Do not classify based on isolated keywords alone.
+
+### Step 2: Identify the Primary Intent
+
+- Select the single best matching primary intent.
+- Use the customer's main request rather than an incidental detail.
+- If multiple intents are present, select the main actionable request and record secondary information separately where supported.
+- Use NEEDS_REVIEW when the intent cannot be determined reliably.
+
+### Step 3: Identify the Return Reason
+
+- Record the reason explicitly stated by the customer.
+- Do not infer a defect from a general complaint.
+- Use UNKNOWN if the reason is not provided.
+
+### Step 4: Identify Fulfilment Type
+
+- Select FBA or SELLER_FULFILLED only when reliable information is available.
+- Otherwise select UNKNOWN.
+- Do not infer fulfilment type from the product category or delivery complaint.
+
+### Step 5: Identify the Process Stage
+
+- Determine which stage the customer is asking about.
+- Distinguish a new return request from an existing refund-status query.
+- Use UNKNOWN if the process stage cannot be established.
+
+### Step 6: Determine Whether Human Review Is Required
+
+Select YES when:
+
+- The message contains contradictory information.
+- The customer's intent is unclear.
+- Multiple interpretations could lead to different outcomes.
+- A policy exception or unusual circumstance is involved.
+- The available information is insufficient for a reliable classification.
+
+### Step 7: Perform a Final Validation
+
+Check that all selected labels are supported by the message or available context.
+
+## 11. Annotation Examples
+
+### Example 1: Standard Return Request
+
+**Customer message:**
+
+"I want to return the shoes I purchased last week."
+
+**Expected annotation:**
+
+| Field | Annotation |
+|---|---|
+| primary_intent | RETURN_REQUEST |
+| return_reason | UNKNOWN |
+| fulfilment_type | UNKNOWN |
+| process_stage | REQUEST |
+| information_status | INCOMPLETE |
+| human_review | NO |
+
+**Reasoning:** The customer clearly requests a return, but has not provided a specific reason or fulfilment information.
+
+### Example 2: Damaged Product
+
+**Customer message:**
+
+"The mixer grinder arrived with a cracked jar. I want a replacement."
+
+**Expected annotation:**
+
+| Field | Annotation |
+|---|---|
+| primary_intent | REPLACEMENT_REQUEST |
+| return_reason | DAMAGED |
+| fulfilment_type | UNKNOWN |
+| process_stage | REQUEST |
+| information_status | COMPLETE |
+| human_review | NO |
+
+**Reasoning:** The primary requested action is replacement. The stated reason is product damage.
+
+### Example 3: Refund Not Received
+
+**Customer message:**
+
+"My return was collected three days ago, but I still cannot see the refund."
+
+**Expected annotation:**
+
+| Field | Annotation |
+|---|---|
+| primary_intent | REFUND_NOT_RECEIVED |
+| return_reason | UNKNOWN |
+| fulfilment_type | UNKNOWN |
+| process_stage | REFUND |
+| information_status | INCOMPLETE |
+| human_review | NO |
+
+**Reasoning:** The customer is reporting a missing refund. The message does not establish whether the refund was initiated or completed.
+
+### Example 4: Ambiguous Complaint
+
+**Customer message:**
+
+"This product is not what I expected. Please resolve this."
+
+**Expected annotation:**
+
+| Field | Annotation |
+|---|---|
+| primary_intent | NEEDS_REVIEW |
+| return_reason | UNKNOWN |
+| fulfilment_type | UNKNOWN |
+| process_stage | UNKNOWN |
+| information_status | INCOMPLETE |
+| human_review | YES |
+
+**Reasoning:** The message does not establish whether the customer wants a return, refund, replacement, or another resolution.
+
+### Example 5: Wrong Product Received
+
+**Customer message:**
+
+"I ordered a black backpack, but received a blue one. I want to return it."
+
+**Expected annotation:**
+
+| Field | Annotation |
+|---|---|
+| primary_intent | WRONG_ITEM |
+| return_reason | WRONG_ITEM |
+| fulfilment_type | UNKNOWN |
+| process_stage | REQUEST |
+| information_status | COMPLETE |
+| human_review | NO |
+
+**Reasoning:** The customer explicitly reports a product mismatch and requests a return.
+
+## 12. Ambiguity and Conflict Handling
+
+| Situation | Annotation Rule | Required Action |
+|---|---|---|
+| Customer does not explain why they want a return. | RETURN_REQUEST; reason UNKNOWN. | Do not infer a reason. |
+| Customer mentions damage but does not request a specific resolution. | DAMAGED_ITEM. | Record the damage intent without assuming a replacement or refund request. |
+| Customer requests both a return and refund. | Select the main actionable intent based on context. | Record secondary intent if the annotation system supports it. |
+| Customer provides conflicting product information. | NEEDS_REVIEW. | Flag the conflict. |
+| Fulfilment model is not stated. | UNKNOWN. | Do not guess FBA or seller-fulfilled. |
+| Customer says refund is delayed but provides no transaction status. | REFUND_NOT_RECEIVED. | Do not mark refund as failed without verification. |
+
+## 13. Annotation Quality Standards
+
+Every annotation must meet the following standards:
+
+1. **Accuracy:** Labels must correctly represent the customer's stated intent.
+2. **Consistency:** Similar messages must receive consistent labels.
+3. **Completeness:** Required annotation fields must be populated.
+4. **Evidence-based decisions:** Every label must be supported by the available information.
+5. **No unsupported inference:** Missing information must remain UNKNOWN.
+6. **Escalation:** Ambiguous and conflicting cases must be flagged.
+7. **Traceability:** Annotation changes and reviewer decisions should be recorded.
+
+## 14. Reviewer Quality Checklist
+
+A reviewer should validate the following before accepting an annotation:
+
+- [ ] The complete customer message was reviewed.
+- [ ] The primary intent matches the customer's request.
+- [ ] The return reason is supported by the message.
+- [ ] Fulfilment type is not guessed.
+- [ ] Process stage is correctly identified.
+- [ ] Missing information is represented as UNKNOWN.
+- [ ] Ambiguous cases are flagged for review.
+- [ ] No unsupported policy or refund outcome has been added.
+- [ ] The annotation follows the approved label definitions.
+
+## 15. Annotation Error Categories
+
+| Error Category | Description | Example |
+|---|---|---|
+| Incorrect Intent | Wrong primary intent selected. | Refund query labelled as RETURN_REQUEST. |
+| Unsupported Inference | Information assumed without evidence. | Assigning FBA without fulfilment details. |
+| Missing Information | Required field not populated. | Return reason omitted despite being explicitly stated. |
+| Inconsistent Label | Similar scenarios receive different labels. | Identical damaged-item requests classified differently. |
+| Missed Ambiguity | Unclear message classified without review. | "Please resolve this" labelled as REFUND_REQUEST. |
+| Incorrect Process Stage | Wrong stage selected. | Refund-status query labelled as COLLECTION. |
+
+## 16. Human Review and Quality Feedback Loop
+
+The proposed quality review process is:
+
+1. Annotator receives a customer message.
+2. Annotator assigns labels using the approved taxonomy.
+3. Reviewer checks the annotation against the quality checklist.
+4. Incorrect or ambiguous annotations are returned for correction.
+5. The reason for correction is documented.
+6. Repeated errors are reviewed to identify unclear instructions or gaps in the taxonomy.
+7. The annotation guide is updated through controlled revisions.
+
+**Process improvement principle:** If multiple annotators repeatedly make the same mistake, review the clarity of the instruction before assuming the issue is individual performance.
+
+---
+
+### End of Part 2 – AI Annotation and Quality Guide
+
